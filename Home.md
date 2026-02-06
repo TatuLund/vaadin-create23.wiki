@@ -1,4 +1,6 @@
-Welcome to the vaadin-create23 wiki!
+# Welcome
+
+This wiki collects practical notes, examples, and best practices derived from the vaadin-create23 demo project. While new articles will be added over time, the current content reflects the main focus of the wiki: documenting Vaadin 8 patterns and techniques that tend to be underrepresented or only briefly mentioned in the official documentation. The emphasis is on real‑world usage, maintainability, and architectural clarity, with each article grounded in concrete code from the demo project rather than isolated snippets or theoretical examples.
 
 # Vaadin 8 Howtos
 
