@@ -9,3 +9,4 @@ Welcome to the vaadin-create23 wiki!
 - [How to Create an Accessible Application Shell with Vaadin 8](https://github.com/TatuLund/vaadin-create23/wiki/How-to-Create-an-Accessible-Application-Shell-with-Vaadin-8)
 - [How to Write Browserless UI Tests with Vaadin 8](https://github.com/TatuLund/vaadin-create23/wiki/How-to-Write-Browserless-UI-Tests-with-Vaadin-8)
 - [How to Use Asynchronous Updates in Vaadin 8](https://github.com/TatuLund/vaadin-create23/wiki/How-to-Use-Asynchronous-Updates-in-Vaadin-8)
+- [How to Customize the Valo Theme in Vaadin 8](https://github.com/TatuLund/vaadin-create23/wiki/How-to-Customize-the-Valo-Theme-in-Vaadin-8)
