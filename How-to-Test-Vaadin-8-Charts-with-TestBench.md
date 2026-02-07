@@ -86,7 +86,7 @@ public class StatsViewIT extends AbstractViewTest {
 
 ## 3. Verifying Chart Content with `ChartElement`
 
-Vaadin TestBench exposes Vaadin Charts via `ChartElement`, which provides convenient accessors for titles, axis labels and data labels.
+Vaadin TestBench exposes Vaadin Charts via `ChartElement` introduced in Vaadin 8.30.0 [extended maintenance](https://vaadin.com/maintenance) build, which provides convenient accessors for titles, axis labels and data labels.
 
 A typical content test looks like this (simplified from `availabilityChartContent`):
 
