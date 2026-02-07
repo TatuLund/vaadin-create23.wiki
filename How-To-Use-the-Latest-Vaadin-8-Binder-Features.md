@@ -10,7 +10,7 @@ We focus on these additions:
 - Safer writes: `writeBeanIfValid`
 - Draft support: `writeBeanAsDraft`
 
-All examples use Vaadin 8 Binder, but they work only in the newer 8.XX LTS builds (such as 8.30) – not in the original 8.0–8.14 examples you see in public docs.
+All examples use Vaadin 8 Binder, but they work only in the newer 8.XX [extended maintenance](https://vaadin.com/maintenance) builds (such as 8.30) – not in the original 8.0–8.14 examples you see in public docs.
 
 ---
 
