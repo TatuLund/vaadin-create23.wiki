@@ -14,3 +14,4 @@ This wiki collects practical notes, examples, and best practices derived from th
 - [How to Customize the Valo Theme in Vaadin 8](https://github.com/TatuLund/vaadin-create23/wiki/How-to-Customize-the-Valo-Theme-in-Vaadin-8)
 - [How to Test Vaadin 8 Charts with TestBench](https://github.com/TatuLund/vaadin-create23/wiki/How-to-Test-Vaadin-8-Charts-with-TestBench)
 - [How to Test Vaadin 8 Components in Isolation with TestBench](https://github.com/TatuLund/vaadin-create23/wiki/How-to-Test-Vaadin-8-Components-in-Isolation-with-TestBench)
+- [How to Use the Vaadin 8 Component Event Bus](https://github.com/TatuLund/vaadin-create23/wiki/How-to-Use-the-Vaadin-8-Component-Event-Bus)
