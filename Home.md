@@ -19,3 +19,4 @@ This wiki collects practical notes, examples, and best practices derived from th
 - [How to Implement an Application Event Bus for a Typical Vaadin Business App](https://github.com/TatuLund/vaadin-create23/wiki/How-to-Implement-an-Application-Event-Bus-for-a-Typical-Vaadin-Business-App)
 - [How To Reduce Flaky Tests in Vaadin 8 TestBench ](https://github.com/TatuLund/vaadin-create23/wiki/How-To-Reduce-Flaky-Tests-in-Vaadin-8-TestBench)
 - [How To Show Non-Interactive, Accessible Details in a Vaadin 8 Grid](https://github.com/TatuLund/vaadin-create23/wiki/How-To-Show-Non%E2%80%90Interactive,-Accessible-Details-in-a-Vaadin-8-Grid)
+- [How To Compose HTML Content in Vaadin 8 Safely](https://github.com/TatuLund/vaadin-create23/wiki/How-To-Compose-HTML-Content-in-Vaadin-8-Safely-(Without-XSS-Surprises))
