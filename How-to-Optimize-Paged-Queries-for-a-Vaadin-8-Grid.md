@@ -44,7 +44,7 @@ That’s the N+1 problem.
 
 Tip: The fastest way to confirm you have an N+1 (and to prove you fixed it) is to trace database calls while scrolling the Grid. If you have OpenTelemetry enabled, you can see the query count explode with the naive approach and collapse back to a small, stable number with the optimized approach.
 
-See: https://github.com/TatuLund/vaadin-create23/wiki/How-to-Use-OpenTelemetry-in-a-Vaadin-8-Application
+See: [How to Use OpenTelemetry in a Vaadin 8 Application](https://github.com/TatuLund/vaadin-create23/wiki/How-to-Use-OpenTelemetry-in-a-Vaadin-8-Application) 
 
 ---
 
