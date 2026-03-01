@@ -18,6 +18,31 @@ Flakes often come from “almost the same” rendering or timing.
 
 This repo already does the important part in the base test: fixed Chrome `--window-size=1280,900` and stable screenshot settings.
 
+### Pro tip: disable password-manager nags (they can steal focus / block clicks)
+
+Even in headless runs, Chrome can show password-related UI (“save password?”, onboarding, password check / safety check, leak warnings). These overlays can **interfere with clicks and focus**, making unrelated tests flaky.
+
+This repo disables those prompts in the base test (`AbstractViewTest`) so every IT benefits.
+
+Minimal pattern:
+
+```java
+ChromeOptions options = new ChromeOptions();
+
+// Disable password manager to avoid interference with tests
+options.addArguments("--disable-save-password-bubble");
+options.addArguments(
+    "--disable-features=PasswordManagerOnboarding,PasswordCheck,SafetyCheck");
+
+Map<String, Object> prefs = new HashMap<>();
+prefs.put("credentials_enable_service", false);
+prefs.put("profile.password_manager_enabled", false);
+// Leak detection / compromised password warnings
+prefs.put("profile.password_manager_leak_detection", false);
+prefs.put("profile.password_manager_leak_detection_enabled", false);
+options.setExperimentalOption("prefs", prefs);
+```
+
 **Extra tip (visual tests):** if a view has CSS transitions/animations, wait for a *state* (class present, overlay gone, chart finished) instead of sleeping. See step 5.
 
 ---
