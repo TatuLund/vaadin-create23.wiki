@@ -197,6 +197,8 @@ Important note from config comments:
 
 ## 8. Telemetry flow (OpenTelemetry + Jaeger)
 
+For deeper Vaadin 8 integration guidance, see: [How to Use OpenTelemetry in a Vaadin 8 Application](https://github.com/TatuLund/vaadin-create23/wiki/How-to-Use-OpenTelemetry-in-a-Vaadin-8-Application).
+
 ### 8.1 Java agent in app containers
 
 `Dockerfile` adds OpenTelemetry Java agent and configures OTLP export to collector:
