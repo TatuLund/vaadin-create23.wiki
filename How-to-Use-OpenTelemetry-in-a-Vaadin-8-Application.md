@@ -335,3 +335,5 @@ To adopt this approach in another Vaadin 8 project:
 7. **Configure exporters**: Run your application with an OpenTelemetry Java agent or manually configure the SDK and exporters so spans go to your backend of choice (e.g. OTLP collector, Jaeger, Zipkin).
 
 With these pieces in place, you get end-to-end traces for key user actions in a Vaadin 8 UI with minimal code scattered across views, forms and the servlet.
+
+Want to know what to do with the results? Read this article next: [How to Optimize Paged Queries for a Vaadin 8 Grid](https://github.com/TatuLund/vaadin-create23/wiki/How-to-Optimize-Paged-Queries-for-a-Vaadin-8-Grid)
