@@ -257,3 +257,5 @@ To use a similar validation pipeline:
 6. **Use environment variables and profiles** (like `VAADIN_PRO_KEY`, `-Pit`, `-DghActions=true`) to keep CI‑specific configuration out of your production code.
 
 With these pieces in place, every commit to your Vaadin 8 project is validated with fast feedback on compilation, backend logic, and UI behavior, including rich artifacts (screenshots and test reports) to debug issues quickly.
+
+Are you observing flake tests in your GHA validation build? Then read this article next: [How To Reduce Flaky Tests in Vaadin 8 TestBench](https://github.com/TatuLund/vaadin-create23/wiki/How-To-Reduce-Flaky-Tests-in-Vaadin-8-TestBench)
