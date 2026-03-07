@@ -263,3 +263,5 @@ If DB schema/data baseline changed:
 - `otel-collector-config.yaml`
 - `vaadincreate-ui/pom.xml` (release widgetset profile)
 - `vaadincreate.sql`
+
+Want to know why this setup have Redis container? Read this article next: [How to Implement an Application Event Bus for a Typical Vaadin Business App](https://github.com/TatuLund/vaadin-create23/wiki/How-to-Implement-an-Application-Event-Bus-for-a-Typical-Vaadin-Business-App)
