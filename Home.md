@@ -25,3 +25,4 @@ This wiki collects practical notes, examples, and best practices derived from th
 - [How to Optimize Paged Queries for a Vaadin 8 Grid](https://github.com/TatuLund/vaadin-create23/wiki/How-to-Optimize-Paged-Queries-for-a-Vaadin-8-Grid)
 - [How To Build a Containerized Test Environment for a Vaadin 8 App](https://github.com/TatuLund/vaadin-create23/wiki/How-To-Build-a-Containerized-Test-Environment-for-a-Vaadin-8-App)
 - [How To Make a Vaadin 8 Application a PWA](https://github.com/TatuLund/vaadin-create23/wiki/How-To-Make-a-Vaadin-8-Application-a-PWA)
+- [How To Use Composite Pattern in Vaadin 8](https://github.com/TatuLund/vaadin-create23/wiki/How-To-Use-Composite-Pattern-in-Vaadin-8)
