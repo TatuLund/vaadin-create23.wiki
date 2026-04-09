@@ -27,3 +27,4 @@ This wiki collects practical notes, examples, and best practices derived from th
 - [How To Make a Vaadin 8 Application a PWA](https://github.com/TatuLund/vaadin-create23/wiki/How-To-Make-a-Vaadin-8-Application-a-PWA)
 - [How To Use Composite Pattern in Vaadin 8](https://github.com/TatuLund/vaadin-create23/wiki/How-To-Use-Composite-Pattern-in-Vaadin-8)
 - [How to Upgrade GWT and Selenium in a Vaadin 8 Project Running on Java 11+](https://github.com/TatuLund/vaadin-create23/wiki/How-to-Upgrade-GWT-and-Selenium-in-a-Vaadin-8-Project-Running-on-Java-11-)
+- [How To Ensure Serializable Sessions With Vaadin 8](https://github.com/TatuLund/vaadin-create23/wiki/How-To-Ensure-Serializable-Sessions-With-Vaadin-8)
