@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Accessible Application Shell with ARIA Landmarks</title>
+  <desc id="desc">Wireframe of a Vaadin 8 application shell with navigation, banner, main region, dialog overlay, and keyboard focus order.</desc>
+  <defs>
+    <style>
+      .title { font: 700 36px 'Segoe UI', Arial, sans-serif; fill: #ffffff; }
+      .subtitle { font: 400 18px 'Segoe UI', Arial, sans-serif; fill: #dbeafe; }
+      .h2 { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .text { font: 500 15px 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+      .small { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .box { rx: 12; ry: 12; stroke-width: 2.5; }
+      .arrow { stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#334155" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1800" height="1100" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1800" height="120" fill="#0f172a"/>
+  <text class="title" x="36" y="68">Accessible Application Shell (Vaadin 8)</text>
+  <text class="subtitle" x="36" y="98">Landmarks, aria labels, and predictable keyboard traversal</text>
+
+  <rect class="box" x="90" y="180" width="1620" height="770" fill="#ffffff" stroke="#64748b"/>
+  <text class="h2" x="115" y="220">App layout frame</text>
+
+  <rect class="box" x="130" y="260" width="360" height="630" fill="#e0e7ff" stroke="#4f46e5"/>
+  <text class="h2" x="160" y="305">role="navigation"</text>
+  <text class="text" x="160" y="338">Main menu</text>
+  <text class="text" x="160" y="366">Context links</text>
+  <text class="text" x="160" y="394">Skip-to-content anchor</text>
+
+  <rect class="box" x="530" y="260" width="1140" height="110" fill="#e0f2fe" stroke="#0284c7"/>
+  <text class="h2" x="565" y="305">role="banner"</text>
+  <text class="text" x="565" y="335">Branding, user menu, global status</text>
+
+  <rect class="box" x="530" y="400" width="1140" height="490" fill="#dcfce7" stroke="#16a34a"/>
+  <text class="h2" x="565" y="445">role="main"</text>
+  <text class="text" x="565" y="475">Current view content, forms, grids, and actions</text>
+
+  <rect class="box" x="820" y="520" width="560" height="260" fill="#fef3c7" stroke="#ca8a04"/>
+  <text class="h2" x="850" y="565">role="dialog"</text>
+  <text class="text" x="850" y="595">aria-labelledby="dialogTitle"</text>
+  <text class="text" x="850" y="625">Focus trap between first and last control</text>
+  <text class="text" x="850" y="655">Escape closes and restores trigger focus</text>
+
+  <rect class="box" x="90" y="980" width="1620" height="85" fill="#ffffff" stroke="#94a3b8"/>
+  <text class="h2" x="120" y="1022">Keyboard flow</text>
+  <text class="text" x="300" y="1022">Skip link -> Navigation -> Banner actions -> Main form fields -> Dialog controls</text>
+
+  <line class="arrow" x1="320" y1="890" x2="320" y2="980" stroke="#4f46e5"/>
+  <line class="arrow" x1="640" y1="890" x2="640" y2="980" stroke="#0284c7"/>
+  <line class="arrow" x1="1000" y1="890" x2="1000" y2="980" stroke="#16a34a"/>
+  <line class="arrow" x1="1320" y1="780" x2="1320" y2="980" stroke="#ca8a04"/>
+</svg>

@@ -35,6 +35,10 @@ Before we look at code, clarify what we want from an application‑level event b
   - Single `EventBus` API.
   - Typed events (Java records) instead of stringly‑typed messages.
 
+![Application event bus cluster flow](images/diagrams/svg/application-event-bus-cluster-flow.svg)
+
+*Figure: Local event publication bridged through Redis for cross-node delivery and UI refresh in clustered deployments.*
+
 ---
 
 ## 2. Define a Typed Event Model

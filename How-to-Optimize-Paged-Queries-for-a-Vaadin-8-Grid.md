@@ -77,6 +77,10 @@ So you need a pattern that:
 
 ## The solution used here: two-step paging (IDs first, then fetch graph)
 
+![Two-step paged query strategy](images/diagrams/svg/grid-paged-queries-two-step.svg)
+
+*Figure: N+1-prone query shape versus ID-first two-step fetching that keeps pagination stable and query counts bounded.*
+
 In `PurchaseDao`, the paging methods (`findByRequester`, `findAll`, `findByApproverAndStatus`) all share the same approach:
 
 ### Step 1: Query only the page of IDs

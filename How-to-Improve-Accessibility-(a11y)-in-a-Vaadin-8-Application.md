@@ -112,6 +112,10 @@ In the UI module, custom components and views implement `HasAttributes` and then
 
 ## 2. Marking landmarks: menu, main content, dialogs, forms
 
+![Accessibility landmarks and focus flow](images/diagrams/svg/accessibility-landmarks-focus-flow.svg)
+
+*Figure: Landmark mapping and keyboard traversal order for predictable screen-reader and keyboard interaction.*
+
 Screen‑reader users benefit from clear ARIA landmarks so they can jump directly to navigation, main content or dialogs.
 
 ### Application shell: navigation and main content

@@ -168,6 +168,10 @@ Key points:
 - If there is no active span, a short span is created, used and immediately ended.
 - Events are enriched with attributes like `item.type`, `item.id`, `view.from`, `view.to`, and `exception.type`.
 
+![OpenTelemetry span and trace flow](images/diagrams/svg/opentelemetry-span-trace-flow.svg)
+
+*Figure: Telemetry helper lifecycle and resulting trace structure for user actions, navigation, and exception correlation.*
+
 ---
 
 ## 3. Tracking CRUD actions in Vaadin views

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Asynchronous Updates UI Thread Handoff</title>
+  <desc id="desc">Swimlane diagram of request handling from UI thread to worker executor and back through UI.access and push.</desc>
+  <defs>
+    <style>
+      .title { font: 700 36px 'Segoe UI', Arial, sans-serif; fill: #ffffff; }
+      .subtitle { font: 400 18px 'Segoe UI', Arial, sans-serif; fill: #dbeafe; }
+      .h2 { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .text { font: 500 15px 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+      .small { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .box { rx: 11; ry: 11; stroke-width: 2.5; }
+      .lane { stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 8 6; }
+      .arrow { stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1800" height="1100" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1800" height="120" fill="#0f172a"/>
+  <text class="title" x="36" y="68">Asynchronous Updates in Vaadin 8</text>
+  <text class="subtitle" x="36" y="98">Move heavy work off the UI thread and return safely with UI.access</text>
+
+  <rect class="box" x="90" y="170" width="520" height="860" fill="#e0f2fe" stroke="#0284c7"/>
+  <text class="h2" x="250" y="220">UI Thread</text>
+
+  <rect class="box" x="640" y="170" width="520" height="860" fill="#dcfce7" stroke="#16a34a"/>
+  <text class="h2" x="760" y="220">Background Executor</text>
+
+  <rect class="box" x="1190" y="170" width="520" height="860" fill="#fef3c7" stroke="#ca8a04"/>
+  <text class="h2" x="1360" y="220">Browser Client</text>
+
+  <line class="lane" x1="350" y1="240" x2="350" y2="980"/>
+  <line class="lane" x1="900" y1="240" x2="900" y2="980"/>
+  <line class="lane" x1="1450" y1="240" x2="1450" y2="980"/>
+
+  <line class="arrow" x1="1450" y1="300" x2="350" y2="300" stroke="#ca8a04"/>
+  <text class="text" x="710" y="288">1. User clicks "Refresh stats"</text>
+
+  <line class="arrow" x1="350" y1="380" x2="900" y2="380" stroke="#0284c7"/>
+  <text class="text" x="520" y="368">2. submit CompletableFuture task</text>
+
+  <line class="arrow" x1="900" y1="470" x2="900" y2="560" stroke="#16a34a"/>
+  <text class="text" x="720" y="530">3. load data + compute aggregates</text>
+
+  <line class="arrow" x1="900" y1="650" x2="350" y2="650" stroke="#16a34a"/>
+  <text class="text" x="500" y="638">4. ui.access(() -&gt; update components)</text>
+
+  <line class="arrow" x1="350" y1="740" x2="1450" y2="740" stroke="#0284c7"/>
+  <text class="text" x="760" y="728">5. push diff to browser</text>
+
+  <line class="arrow" x1="1450" y1="820" x2="350" y2="820" stroke="#ca8a04"/>
+  <text class="text" x="700" y="808">6. render updated view state</text>
+
+  <rect class="box" x="90" y="950" width="1620" height="95" fill="#ffffff" stroke="#94a3b8"/>
+  <text class="text" x="120" y="988">Error handling: ignore expected UI detach, log actionable worker failures, and cancel stale tasks on view close.</text>
+  <text class="text" x="120" y="1018">Concurrency rule: only mutate Vaadin components inside UI.access while holding the session lock.</text>
+</svg>

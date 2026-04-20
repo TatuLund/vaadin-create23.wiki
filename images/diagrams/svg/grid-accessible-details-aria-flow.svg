@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Accessible Grid Details ARIA Flow</title>
+  <desc id="desc">Diagram for non-interactive grid details row with aria-expanded and aria-live announcement behavior.</desc>
+  <defs>
+    <style>
+      .title { font: 700 36px 'Segoe UI', Arial, sans-serif; fill: #ffffff; }
+      .subtitle { font: 400 18px 'Segoe UI', Arial, sans-serif; fill: #dbeafe; }
+      .h2 { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .text { font: 500 15px 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+      .small { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .box { rx: 11; ry: 11; stroke-width: 2.5; }
+      .arrow { stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1800" height="1100" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1800" height="120" fill="#0f172a"/>
+  <text class="title" x="36" y="68">Accessible Details Rows in Vaadin Grid</text>
+  <text class="subtitle" x="36" y="98">Button state, details rendering, and screen reader announcement timeline</text>
+
+  <rect class="box" x="90" y="180" width="1620" height="430" fill="#ffffff" stroke="#64748b"/>
+  <text class="h2" x="120" y="225">Grid interaction model</text>
+
+  <rect class="box" x="130" y="270" width="1540" height="85" fill="#e0f2fe" stroke="#0284c7"/>
+  <text class="text" x="160" y="322">Row 42 | [Details button aria-expanded="false"] | Name | Category | Price</text>
+
+  <rect class="box" x="130" y="380" width="1540" height="85" fill="#dcfce7" stroke="#16a34a"/>
+  <text class="text" x="160" y="432">After click: [aria-expanded="true"] | details row inserted under row 42</text>
+
+  <rect class="box" x="220" y="490" width="1360" height="95" fill="#fef3c7" stroke="#ca8a04"/>
+  <text class="text" x="250" y="545">Details content is non-interactive and descriptive (read-only metadata, notes, summary fields).</text>
+
+  <line class="arrow" x1="900" y1="355" x2="900" y2="380" stroke="#0284c7"/>
+  <line class="arrow" x1="900" y1="465" x2="900" y2="490" stroke="#16a34a"/>
+
+  <rect class="box" x="90" y="650" width="1620" height="380" fill="#ffffff" stroke="#94a3b8"/>
+  <text class="h2" x="120" y="695">Announcement and focus timeline</text>
+
+  <rect class="box" x="130" y="730" width="300" height="220" fill="#dbeafe" stroke="#2563eb"/>
+  <text class="text" x="155" y="775">1. User activates</text>
+  <text class="text" x="155" y="805">details toggle button</text>
+  <text class="small" x="155" y="845">Button label updates:</text>
+  <text class="small" x="155" y="868">"Show details" -> "Hide details"</text>
+
+  <rect class="box" x="490" y="730" width="300" height="220" fill="#dcfce7" stroke="#16a34a"/>
+  <text class="text" x="515" y="775">2. Grid renders</text>
+  <text class="text" x="515" y="805">details row under item</text>
+  <text class="small" x="515" y="845">No focus jump</text>
+  <text class="small" x="515" y="868">for keyboard users</text>
+
+  <rect class="box" x="850" y="730" width="300" height="220" fill="#fef3c7" stroke="#ca8a04"/>
+  <text class="text" x="875" y="775">3. aria-live region</text>
+  <text class="text" x="875" y="805">announces summary</text>
+  <text class="small" x="875" y="845">Example:</text>
+  <text class="small" x="875" y="868">"Details opened for row 42"</text>
+
+  <rect class="box" x="1210" y="730" width="460" height="220" fill="#ede9fe" stroke="#7c3aed"/>
+  <text class="text" x="1240" y="775">4. User continues tabbing</text>
+  <text class="text" x="1240" y="805">from the same control</text>
+  <text class="small" x="1240" y="845">Predictable focus order retained</text>
+  <text class="small" x="1240" y="868">No hidden interactive elements</text>
+
+  <line class="arrow" x1="430" y1="840" x2="490" y2="840" stroke="#2563eb"/>
+  <line class="arrow" x1="790" y1="840" x2="850" y2="840" stroke="#16a34a"/>
+  <line class="arrow" x1="1150" y1="840" x2="1210" y2="840" stroke="#ca8a04"/>
+</svg>

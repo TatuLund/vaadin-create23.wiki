@@ -8,6 +8,10 @@ The same pattern can be reused for long-running tasks like report generation, ba
 
 ## 1. Enable Push and a Shared Executor per UI
 
+![Async UI thread handoff](images/diagrams/svg/async-updates-ui-thread-handoff.svg)
+
+*Figure: End-to-end flow from user action to background execution, then safe UI mutation via `UI.access(...)` and push.*
+
 Vaadin 8 UIs must be explicitly configured for push when you want to update them from a background thread.
 
 In this application, the main UI is annotated with `@Push` and exposes a per-UI executor:

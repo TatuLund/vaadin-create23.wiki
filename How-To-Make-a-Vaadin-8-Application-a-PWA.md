@@ -45,6 +45,10 @@ The implementation is split into five pieces:
 
 Optional but recommended: allowlist these routes in request filtering (`/sw.js`, `/manifest.webmanifest`, `/offline.html`, `/icons/*`).
 
+![PWA online offline state flow](images/diagrams/svg/pwa-online-offline-state-flow.svg)
+
+*Figure: Core PWA assets and runtime transition flow from online state to offline fallback and back to restored route.*
+
 ## Step 1: Add a web manifest
 
 Create `manifest.webmanifest` under your web resources and include app name, colors, scope, and icons.

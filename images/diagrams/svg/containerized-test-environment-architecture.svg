@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Containerized Test Environment for a Vaadin 8 App</title>
+  <desc id="desc">Architecture diagram showing browser traffic through Nginx to two app nodes, shared Redis and PostgreSQL, and OpenTelemetry export to Jaeger.</desc>
+  <defs>
+    <style>
+      .title { font: 700 36px 'Segoe UI', Arial, sans-serif; fill: #ffffff; }
+      .subtitle { font: 400 18px 'Segoe UI', Arial, sans-serif; fill: #dbeafe; }
+      .h2 { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .text { font: 500 15px 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+      .small { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .box { rx: 12; ry: 12; stroke-width: 2.5; }
+      .arrow { stroke-width: 3.5; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 8 7; }
+    </style>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#334155" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1800" height="1100" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1800" height="120" fill="#0f172a"/>
+  <text class="title" x="36" y="68">Containerized Test Environment (Vaadin 8)</text>
+  <text class="subtitle" x="36" y="98">Nginx load balancing, clustered UI nodes, shared state, and telemetry pipeline</text>
+
+  <rect class="box" x="70" y="200" width="250" height="95" fill="#dbeafe" stroke="#2563eb"/>
+  <text class="h2" x="98" y="252">Browser / TestBench</text>
+
+  <rect class="box" x="410" y="200" width="290" height="95" fill="#e0f2fe" stroke="#0891b2"/>
+  <text class="h2" x="462" y="252">Nginx Load Balancer</text>
+
+  <rect class="box" x="300" y="390" width="290" height="110" fill="#dcfce7" stroke="#16a34a"/>
+  <text class="h2" x="356" y="444">app-1 (Vaadin UI)</text>
+  <text class="small" x="365" y="468">session + presenter state</text>
+
+  <rect class="box" x="640" y="390" width="290" height="110" fill="#dcfce7" stroke="#16a34a"/>
+  <text class="h2" x="695" y="444">app-2 (Vaadin UI)</text>
+  <text class="small" x="705" y="468">same image, separate node</text>
+
+  <rect class="box" x="240" y="620" width="280" height="110" fill="#fee2e2" stroke="#dc2626"/>
+  <text class="h2" x="326" y="674">Redis</text>
+  <text class="small" x="272" y="699">pub/sub + distributed cache</text>
+
+  <rect class="box" x="590" y="620" width="280" height="110" fill="#fef3c7" stroke="#ca8a04"/>
+  <text class="h2" x="653" y="674">PostgreSQL</text>
+  <text class="small" x="650" y="699">transactional data store</text>
+
+  <rect class="box" x="1020" y="390" width="280" height="110" fill="#ede9fe" stroke="#7c3aed"/>
+  <text class="h2" x="1060" y="444">OpenTelemetry Collector</text>
+  <text class="small" x="1105" y="468">OTLP ingest</text>
+
+  <rect class="box" x="1390" y="390" width="280" height="110" fill="#f3e8ff" stroke="#9333ea"/>
+  <text class="h2" x="1485" y="444">Jaeger</text>
+  <text class="small" x="1458" y="468">trace exploration UI</text>
+
+  <line class="arrow" x1="320" y1="247" x2="410" y2="247" stroke="#2563eb"/>
+  <text class="small" x="340" y="236">HTTP</text>
+
+  <line class="arrow" x1="560" y1="295" x2="430" y2="390" stroke="#0891b2"/>
+  <line class="arrow" x1="560" y1="295" x2="770" y2="390" stroke="#0891b2"/>
+  <text class="small" x="575" y="315">sticky route</text>
+
+  <line class="arrow" x1="430" y1="500" x2="360" y2="620" stroke="#16a34a"/>
+  <line class="arrow" x1="760" y1="500" x2="430" y2="620" stroke="#dc2626"/>
+  <text class="small" x="470" y="583">cluster events</text>
+
+  <line class="arrow" x1="510" y1="500" x2="650" y2="620" stroke="#ca8a04"/>
+  <line class="arrow" x1="790" y1="500" x2="760" y2="620" stroke="#ca8a04"/>
+  <text class="small" x="620" y="560">JDBC</text>
+
+  <line class="arrow" x1="930" y1="445" x2="1020" y2="445" stroke="#7c3aed"/>
+  <line class="arrow" x1="1300" y1="445" x2="1390" y2="445" stroke="#9333ea"/>
+  <text class="small" x="955" y="430">OTLP spans</text>
+
+  <rect class="box" x="70" y="820" width="1600" height="190" fill="#ffffff" stroke="#94a3b8"/>
+  <text class="h2" x="95" y="865">Why this topology helps testing</text>
+  <text class="text" x="95" y="900">1. Two app nodes expose sticky-session and cluster-consistency issues before production.</text>
+  <text class="text" x="95" y="930">2. Redis verifies cross-node events and cache behavior under concurrent UI interactions.</text>
+  <text class="text" x="95" y="960">3. OTel + Jaeger gives trace visibility for slow requests, lock contention, and failing flows.</text>
+  <text class="text" x="95" y="990">4. Shared PostgreSQL enables realistic paging, joins, and transaction behavior in integration tests.</text>
+</svg>

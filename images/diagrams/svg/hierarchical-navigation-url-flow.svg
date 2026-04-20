@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Hierarchical Navigation URL Flow</title>
+  <desc id="desc">Two-level navigation model with primary navigator views and nested tab routes reflected in URL fragments.</desc>
+  <defs>
+    <style>
+      .title { font: 700 36px 'Segoe UI', Arial, sans-serif; fill: #ffffff; }
+      .subtitle { font: 400 18px 'Segoe UI', Arial, sans-serif; fill: #dbeafe; }
+      .h2 { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .text { font: 500 15px 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+      .small { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .box { rx: 11; ry: 11; stroke-width: 2.5; }
+      .arrow { stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1800" height="1100" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1800" height="120" fill="#0f172a"/>
+  <text class="title" x="36" y="68">Hierarchical Navigation in Vaadin 8</text>
+  <text class="subtitle" x="36" y="98">Navigator controls primary pages, TabNavigator controls nested section tabs</text>
+
+  <rect class="box" x="700" y="180" width="400" height="90" fill="#dbeafe" stroke="#2563eb"/>
+  <text class="h2" x="790" y="235">Level 1: Navigator</text>
+
+  <rect class="box" x="360" y="350" width="340" height="100" fill="#dcfce7" stroke="#16a34a"/>
+  <text class="h2" x="460" y="406">PurchasesView</text>
+
+  <rect class="box" x="1110" y="350" width="340" height="100" fill="#dcfce7" stroke="#16a34a"/>
+  <text class="h2" x="1240" y="406">AdminView</text>
+
+  <line class="arrow" x1="840" y1="270" x2="530" y2="350" stroke="#2563eb"/>
+  <line class="arrow" x1="960" y1="270" x2="1280" y2="350" stroke="#2563eb"/>
+
+  <rect class="box" x="180" y="560" width="220" height="90" fill="#fef3c7" stroke="#ca8a04"/>
+  <text class="text" x="228" y="613">approvals tab</text>
+
+  <rect class="box" x="430" y="560" width="220" height="90" fill="#fef3c7" stroke="#ca8a04"/>
+  <text class="text" x="493" y="613">history tab</text>
+
+  <rect class="box" x="680" y="560" width="220" height="90" fill="#fef3c7" stroke="#ca8a04"/>
+  <text class="text" x="753" y="613">stats tab</text>
+
+  <line class="arrow" x1="500" y1="450" x2="290" y2="560" stroke="#16a34a"/>
+  <line class="arrow" x1="530" y1="450" x2="540" y2="560" stroke="#16a34a"/>
+  <line class="arrow" x1="560" y1="450" x2="790" y2="560" stroke="#16a34a"/>
+
+  <rect class="box" x="980" y="540" width="700" height="280" fill="#ffffff" stroke="#94a3b8"/>
+  <text class="h2" x="1015" y="585">URL fragment evolution</text>
+  <text class="text" x="1015" y="625">#!purchases</text>
+  <text class="text" x="1015" y="655">#!purchases/approvals</text>
+  <text class="text" x="1015" y="685">#!purchases/history</text>
+  <text class="text" x="1015" y="715">#!purchases/stats</text>
+  <text class="text" x="1015" y="755">Tab switches update only nested route; parent view is not recreated.</text>
+  <text class="text" x="1015" y="785">Deep links work because fragment stores both level 1 and level 2 state.</text>
+
+  <rect class="box" x="90" y="860" width="1620" height="190" fill="#ffffff" stroke="#94a3b8"/>
+  <text class="h2" x="120" y="905">Implementation checkpoints</text>
+  <text class="text" x="120" y="938">1. Keep route parsing centralized in the parent view that owns the TabSheet.</text>
+  <text class="text" x="120" y="968">2. Avoid recursive navigation by distinguishing user click updates from programmatic tab sync.</text>
+  <text class="text" x="120" y="998">3. Use stable tab IDs in URL fragments, not index positions, to survive tab reorderings.</text>
+</svg>

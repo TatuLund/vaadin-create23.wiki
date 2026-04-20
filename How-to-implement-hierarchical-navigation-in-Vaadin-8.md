@@ -29,6 +29,10 @@ Think of the UI as a shell and two routing layers:
 - **Layer 1 (Navigator)**: selects the *page* (`View`) and decides who can enter it.
 - **Layer 2 (TabNavigator)**: selects the *tab* (a `ComponentContainer`) inside that view.
 
+![Hierarchical navigation URL flow](images/diagrams/svg/hierarchical-navigation-url-flow.svg)
+
+*Figure: Two-layer routing model and URL fragment evolution for deep-linkable tab navigation.*
+
 `Navigator` still “owns” the URL, but the view delegates the `parameters` part to `TabNavigator`.
 
 ---

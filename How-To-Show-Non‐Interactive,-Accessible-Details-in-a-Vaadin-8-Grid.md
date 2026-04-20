@@ -24,6 +24,10 @@ We want:
 
 We intentionally avoid putting Buttons, Links, Fields, etc. inside the details row.
 
+![Accessible grid details flow](images/diagrams/svg/grid-accessible-details-aria-flow.svg)
+
+*Figure: Toggle state changes, details-row rendering, and aria-live announcement sequence for non-interactive details content.*
+
 ---
 
 ## Step 1: Make the Grid itself a named region

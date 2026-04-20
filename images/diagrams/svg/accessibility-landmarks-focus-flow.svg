@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Accessibility Landmarks and Focus Flow</title>
+  <desc id="desc">Accessibility diagram showing ARIA landmarks, keyboard tab order, and screen reader announcements.</desc>
+  <defs>
+    <style>
+      .title { font: 700 36px 'Segoe UI', Arial, sans-serif; fill: #ffffff; }
+      .subtitle { font: 400 18px 'Segoe UI', Arial, sans-serif; fill: #dbeafe; }
+      .h2 { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .text { font: 500 15px 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+      .small { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .box { rx: 11; ry: 11; stroke-width: 2.5; }
+      .arrow { stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .focus { fill: none; stroke: #f59e0b; stroke-width: 4; stroke-dasharray: 10 8; }
+    </style>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1800" height="1100" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1800" height="120" fill="#0f172a"/>
+  <text class="title" x="36" y="68">Accessibility Landmarks and Keyboard Flow</text>
+  <text class="subtitle" x="36" y="98">Visualize what assistive technology needs: roles, order, and announcements</text>
+
+  <rect class="box" x="90" y="180" width="1620" height="690" fill="#ffffff" stroke="#64748b"/>
+
+  <rect class="box" x="130" y="230" width="330" height="560" fill="#e0e7ff" stroke="#4f46e5"/>
+  <text class="h2" x="165" y="275">role="navigation"</text>
+  <text class="text" x="165" y="310">Menu links</text>
+  <text class="text" x="165" y="340">Skip link target</text>
+
+  <rect class="box" x="500" y="230" width="1170" height="120" fill="#e0f2fe" stroke="#0284c7"/>
+  <text class="h2" x="535" y="275">role="banner"</text>
+  <text class="text" x="535" y="305">App title, account menu, status indicators</text>
+
+  <rect class="box" x="500" y="380" width="1170" height="410" fill="#dcfce7" stroke="#16a34a"/>
+  <text class="h2" x="535" y="425">role="main"</text>
+  <text class="text" x="535" y="455">Form labels, fields, validation hints, and primary actions</text>
+
+  <rect class="box" x="560" y="500" width="420" height="220" fill="#ffffff" stroke="#94a3b8"/>
+  <text class="text" x="590" y="545">Input: Username</text>
+  <text class="text" x="590" y="575">Input: Password</text>
+  <text class="text" x="590" y="605">Button: Sign in</text>
+
+  <rect class="box" x="1060" y="500" width="560" height="220" fill="#fef3c7" stroke="#ca8a04"/>
+  <text class="h2" x="1090" y="545">aria-live region</text>
+  <text class="text" x="1090" y="575">Announces async save and validation errors</text>
+  <text class="text" x="1090" y="605">Example: "Profile saved successfully"</text>
+
+  <rect class="focus" x="575" y="518" width="385" height="46" rx="8" ry="8"/>
+
+  <line class="arrow" x1="250" y1="790" x2="250" y2="930" stroke="#4f46e5"/>
+  <line class="arrow" x1="700" y1="790" x2="700" y2="930" stroke="#0284c7"/>
+  <line class="arrow" x1="1020" y1="790" x2="1020" y2="930" stroke="#16a34a"/>
+  <line class="arrow" x1="1380" y1="790" x2="1380" y2="930" stroke="#ca8a04"/>
+
+  <rect class="box" x="90" y="900" width="1620" height="150" fill="#ffffff" stroke="#94a3b8"/>
+  <text class="h2" x="120" y="945">Tab order and feedback contract</text>
+  <text class="text" x="120" y="975">Skip link -> Navigation -> Banner actions -> Main form controls -> Confirmation feedback region</text>
+  <text class="text" x="120" y="1005">Every focusable control must have visible focus style and a meaningful accessible name.</text>
+</svg>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Vaadin 8 Test Pyramid</title>
+  <desc id="desc">Test strategy diagram with pyramid layers for unit, integration, and end-to-end tests, plus execution guidance.</desc>
+  <defs>
+    <style>
+      .title { font: 700 36px 'Segoe UI', Arial, sans-serif; fill: #ffffff; }
+      .subtitle { font: 400 18px 'Segoe UI', Arial, sans-serif; fill: #dbeafe; }
+      .h2 { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .text { font: 500 15px 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+      .small { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .box { rx: 12; ry: 12; stroke-width: 2.5; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1800" height="1100" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1800" height="120" fill="#0f172a"/>
+  <text class="title" x="36" y="68">Vaadin 8 Test Pyramid</text>
+  <text class="subtitle" x="36" y="98">Distribute tests by speed and confidence signal, not by habit</text>
+
+  <polygon points="130,870 910,870 520,270" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <polygon points="220,870 820,870 520,420" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+  <polygon points="310,870 730,870 520,560" fill="#fef3c7" stroke="#ca8a04" stroke-width="2.5"/>
+
+  <text class="h2" x="390" y="640">End-to-end UI tests (10%)</text>
+  <text class="small" x="380" y="665">TestBench critical journeys only</text>
+
+  <text class="h2" x="330" y="760">Integration tests (25%)</text>
+  <text class="small" x="312" y="785">Repository, service, API contract coverage</text>
+
+  <text class="h2" x="300" y="850">Unit + component tests (65%)</text>
+  <text class="small" x="295" y="873">Presenter logic, validators, pure functions</text>
+
+  <rect class="box" x="980" y="220" width="750" height="180" fill="#ffffff" stroke="#94a3b8"/>
+  <text class="h2" x="1010" y="265">Layer-to-test mapping (Vaadin-specific)</text>
+  <text class="text" x="1010" y="300">UI presenters, formatters, and validation rules -> Unit tests</text>
+  <text class="text" x="1010" y="330">JPA paging, joins, security gates -> Integration tests</text>
+  <text class="text" x="1010" y="360">Navigation, forms, and role-based flows -> End-to-end tests</text>
+
+  <rect class="box" x="980" y="440" width="750" height="200" fill="#ffffff" stroke="#94a3b8"/>
+  <text class="h2" x="1010" y="485">Execution cadence</text>
+  <text class="text" x="1010" y="520">On every commit: all unit/component + selected integration smoke tests</text>
+  <text class="text" x="1010" y="550">On pull request: full integration suite + key TestBench scenarios</text>
+  <text class="text" x="1010" y="580">Nightly/release: broad TestBench matrix (browsers, locales, edge data)</text>
+  <text class="text" x="1010" y="610">Goal: fast feedback early, deep confidence before shipping</text>
+
+  <rect class="box" x="980" y="690" width="750" height="230" fill="#ffffff" stroke="#94a3b8"/>
+  <text class="h2" x="1010" y="735">Anti-pattern signals</text>
+  <text class="text" x="1010" y="770">Too many UI tests: slow pipelines and flaky waits dominate failures.</text>
+  <text class="text" x="1010" y="800">Too few integration tests: paging/query regressions slip into production.</text>
+  <text class="text" x="1010" y="830">Too few unit tests: simple bugs detected late with expensive scenarios.</text>
+  <text class="text" x="1010" y="860">Healthy pyramid keeps the widest layer where tests are cheapest and fastest.</text>
+</svg>

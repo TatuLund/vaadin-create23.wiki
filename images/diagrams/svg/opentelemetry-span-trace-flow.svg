@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" role="img" aria-labelledby="title desc">
+  <title id="title">OpenTelemetry Span and Trace Flow</title>
+  <desc id="desc">Diagram of telemetry helper lifecycle and resulting trace tree with key attributes for Vaadin UI actions.</desc>
+  <defs>
+    <style>
+      .title { font: 700 36px 'Segoe UI', Arial, sans-serif; fill: #ffffff; }
+      .subtitle { font: 400 18px 'Segoe UI', Arial, sans-serif; fill: #dbeafe; }
+      .h2 { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .text { font: 500 15px 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+      .small { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .box { rx: 11; ry: 11; stroke-width: 2.5; }
+      .arrow { stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1800" height="1100" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1800" height="120" fill="#0f172a"/>
+  <text class="title" x="36" y="68">OpenTelemetry in Vaadin 8: Span Lifecycle and Trace Value</text>
+  <text class="subtitle" x="36" y="98">How helper methods enrich traces for CRUD, navigation, and exception analysis</text>
+
+  <rect class="box" x="90" y="180" width="1620" height="250" fill="#e0f2fe" stroke="#0284c7"/>
+  <text class="h2" x="120" y="225">Telemetry helper execution path</text>
+  <text class="text" x="120" y="265">1. Read current span from context.</text>
+  <text class="text" x="120" y="295">2. If invalid, start short local span (item.saved, view.open, exception).</text>
+  <text class="text" x="120" y="325">3. Attach attributes: item.type, item.id, view.from, view.to, exception.type.</text>
+  <text class="text" x="120" y="355">4. Add event name and status (OK or ERROR), then end local span when created.</text>
+
+  <rect class="box" x="90" y="470" width="780" height="520" fill="#ecfdf5" stroke="#16a34a"/>
+  <text class="h2" x="120" y="515">Example trace tree</text>
+
+  <circle cx="180" cy="570" r="8" fill="#16a34a"/>
+  <text class="text" x="205" y="576">HTTP /vaadinServlet</text>
+  <line class="arrow" x1="185" y1="580" x2="250" y2="640" stroke="#16a34a"/>
+
+  <circle cx="270" cy="660" r="8" fill="#16a34a"/>
+  <text class="text" x="295" y="666">view.open (Dashboard -> BooksView)</text>
+  <line class="arrow" x1="275" y1="670" x2="340" y2="730" stroke="#16a34a"/>
+
+  <circle cx="360" cy="750" r="8" fill="#16a34a"/>
+  <text class="text" x="385" y="756">item.saved (Product id=42)</text>
+  <line class="arrow" x1="365" y1="760" x2="430" y2="820" stroke="#16a34a"/>
+
+  <circle cx="450" cy="840" r="8" fill="#dc2626"/>
+  <text class="text" x="475" y="846">exception (OptimisticLockException)</text>
+
+  <rect class="box" x="930" y="470" width="780" height="520" fill="#ffffff" stroke="#94a3b8"/>
+  <text class="h2" x="960" y="515">How this helps operations</text>
+  <text class="text" x="960" y="555">- Build navigation funnels from view.from -> view.to.</text>
+  <text class="text" x="960" y="585">- Measure save/delete latency by entity type.</text>
+  <text class="text" x="960" y="615">- Correlate uncaught UI errors to user actions and route context.</text>
+
+  <text class="h2" x="960" y="675">Recommended tags</text>
+  <text class="text" x="960" y="715">item.type, item.id, item.action</text>
+  <text class="text" x="960" y="745">view.from, view.to, view.action</text>
+  <text class="text" x="960" y="775">exception.type, error=true, status.code</text>
+
+  <text class="h2" x="960" y="835">Backend view</text>
+  <text class="text" x="960" y="870">Export traces via OTLP to Jaeger/Tempo/Zipkin and alert on error-rate spikes.</text>
+  <text class="text" x="960" y="900">Use consistent span names to keep dashboards stable across releases.</text>
+</svg>

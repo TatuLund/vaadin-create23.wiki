@@ -13,6 +13,10 @@ The examples assume:
 
 ## 1. Structure of the Application Shell
 
+![Accessible application shell landmarks](images/diagrams/svg/accessible-application-shell-landmarks.svg)
+
+*Figure: App-shell landmarks and keyboard flow across navigation, banner, main content, and dialog regions.*
+
 A typical Vaadin 8 application shell wraps a `Navigator` and the main menu into a single composite:
 
 ```java

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Application Event Bus Cluster Flow</title>
+  <desc id="desc">Sequence diagram of local event publication, Redis transport, and remote UI update across cluster nodes.</desc>
+  <defs>
+    <style>
+      .title { font: 700 36px 'Segoe UI', Arial, sans-serif; fill: #ffffff; }
+      .subtitle { font: 400 18px 'Segoe UI', Arial, sans-serif; fill: #dbeafe; }
+      .h2 { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .text { font: 500 15px 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+      .small { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .lane { stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 8 6; }
+      .arrow { stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .box { rx: 10; ry: 10; stroke-width: 2.5; }
+    </style>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#334155" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1800" height="1100" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1800" height="120" fill="#0f172a"/>
+  <text class="title" x="36" y="68">Application Event Bus for Clustered Vaadin 8 Nodes</text>
+  <text class="subtitle" x="36" y="98">Typed local events + Redis pub/sub bridge + UI push on remote node</text>
+
+  <rect class="box" x="90" y="180" width="360" height="90" fill="#dbeafe" stroke="#2563eb"/>
+  <text class="h2" x="170" y="235">Node A UI</text>
+
+  <rect class="box" x="520" y="180" width="360" height="90" fill="#dcfce7" stroke="#16a34a"/>
+  <text class="h2" x="560" y="235">Node A EventBus</text>
+
+  <rect class="box" x="950" y="180" width="360" height="90" fill="#fee2e2" stroke="#dc2626"/>
+  <text class="h2" x="1035" y="235">Redis Channel</text>
+
+  <rect class="box" x="1380" y="180" width="360" height="90" fill="#dcfce7" stroke="#16a34a"/>
+  <text class="h2" x="1420" y="235">Node B EventBus/UI</text>
+
+  <line class="lane" x1="270" y1="270" x2="270" y2="930"/>
+  <line class="lane" x1="700" y1="270" x2="700" y2="930"/>
+  <line class="lane" x1="1130" y1="270" x2="1130" y2="930"/>
+  <line class="lane" x1="1560" y1="270" x2="1560" y2="930"/>
+
+  <line class="arrow" x1="270" y1="340" x2="700" y2="340" stroke="#2563eb"/>
+  <text class="text" x="390" y="330">1. SaveEvent(Product#42)</text>
+
+  <line class="arrow" x1="700" y1="420" x2="1130" y2="420" stroke="#16a34a"/>
+  <text class="text" x="805" y="410">2. publish books.changed</text>
+
+  <line class="arrow" x1="1130" y1="500" x2="1560" y2="500" stroke="#dc2626"/>
+  <text class="text" x="1230" y="490">3. Redis fan-out to node B</text>
+
+  <line class="arrow" x1="1560" y1="580" x2="700" y2="580" stroke="#16a34a"/>
+  <text class="text" x="980" y="570">4. optional ack / replay guard</text>
+
+  <line class="arrow" x1="1560" y1="660" x2="1560" y2="740" stroke="#2563eb"/>
+  <text class="text" x="1400" y="700">5. UI.access + push refresh</text>
+
+  <rect class="box" x="90" y="780" width="1650" height="240" fill="#ffffff" stroke="#94a3b8"/>
+  <text class="h2" x="120" y="825">Implementation notes</text>
+  <text class="text" x="120" y="860">Use typed events (BooksChangedEvent, UserUpdatedEvent) to keep subscribers explicit and safe.</text>
+  <text class="text" x="120" y="890">Tag payloads with origin node ID to prevent publish-loop echoes.</text>
+  <text class="text" x="120" y="920">Apply back-pressure: debounce high-frequency updates before cross-node broadcast.</text>
+  <text class="text" x="120" y="950">On receiver, enter UI thread with UI.access before touching components.</text>
+  <text class="text" x="120" y="980">Persist critical events separately if delivery guarantees stronger than pub/sub are required.</text>
+</svg>

@@ -18,6 +18,10 @@ It is optimized for a real-world test environment:
 - Commercial Vaadin license key inherited from host environment
 - Sticky-session style balancing for Vaadin UI sessions
 
+![Containerized test environment architecture](images/diagrams/svg/containerized-test-environment-architecture.svg)
+
+*Figure: End-to-end container topology used for production-like behavior validation, including cluster routing and telemetry export.*
+
 ---
 
 ## 1. What makes this setup production-like

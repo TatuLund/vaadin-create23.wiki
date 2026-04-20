@@ -28,6 +28,10 @@ A good default for Vaadin 8 looks like this:
 
 Think “many small tests, few big tests”.
 
+![Vaadin 8 test pyramid](images/diagrams/svg/test-pyramid-vaadin8.svg)
+
+*Figure: Recommended test-distribution model for Vaadin 8 projects, balancing fast feedback and end-to-end confidence.*
+
 A practical rule for developer happiness: make the default test run fast enough that you’ll actually use it.
 In this repository, server-logic unit + integration tests typically run in under a minute, while browser-based end-to-end/approval tests take a couple of minutes more.
 
