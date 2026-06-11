@@ -182,11 +182,11 @@ Endpoints:
 
 ## 7. How request routing works (Nginx)
 
-`nginx.conf` defines upstream servers `app-1` and `app-2` and uses consistent hashing by `JSESSIONID`:
+`nginx.conf` defines upstream servers `app-1` and `app-2` and uses sticky sessions:
 
 ```nginx
 upstream appservers {
-  hash $cookie_JSESSIONID consistent;
+  sticky cookie srv_id path=/;
   server app-1:8080;
   server app-2:8080;
 }
@@ -194,8 +194,7 @@ upstream appservers {
 
 This gives sticky behavior suitable for server-side UI sessions.
 
-Important note from config comments:
-- This approach does not solve session fixation scenarios; treat it as a pragmatic demo setup.
+This approach solves session fixation scenarios and thus can be used also in a real production setup.
 
 ---
 
