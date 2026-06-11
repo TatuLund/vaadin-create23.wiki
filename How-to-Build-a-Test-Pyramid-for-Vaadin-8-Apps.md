@@ -262,7 +262,7 @@ In this repository, that’s done with:
 
 - **Vaadin TestBench** (element APIs, `compareScreen`, screenshot-on-failure)
 - **Selenium** (ChromeDriver)
-- **WebDriverManager** (driver setup)
+- Note, when using **Vaadin TestBench** version 5.4.0 or newer, Selenium 4 is used and **WebDriverManager** is not required.
 
 Base class:
 
